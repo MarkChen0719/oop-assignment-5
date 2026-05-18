@@ -1,14 +1,20 @@
+#include "Game.h"
 #include "raylib.h"
-#include <iostream>
-int main() {
 
-    InitWindow(800, 450, "Raylib OOP");
+int main() {
+    constexpr int screenWidth = 800;
+    constexpr int screenHeight = 450;
+
+    InitWindow(screenWidth, screenHeight, "Raylib OOP Assignment 5");
     SetTargetFPS(60);
 
+    Game game(screenWidth, screenHeight);
 
     while (!WindowShouldClose()) {
+        game.update(GetFrameTime());
+
         BeginDrawing();
-        ClearBackground(RAYWHITE);
+        game.render();
         EndDrawing();
     }
 

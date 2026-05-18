@@ -25,20 +25,27 @@ if(NOT GAME_SOURCES)
     message(FATAL_ERROR "No source files were found in ${SRC_DIR}")
 endif()
 
-find_package(raylib 5 QUIET)
+set(RAYLIB_LOCAL_PATH "${CMAKE_SOURCE_DIR}/../../raylib/raysan5-raylib" CACHE PATH "Path to a local raylib checkout")
 
-if(NOT raylib_FOUND)
-    message(STATUS "raylib not found locally. Fetching raylib from GitHub...")
-    set(FETCHCONTENT_QUIET OFF)
+if(EXISTS "${RAYLIB_LOCAL_PATH}/CMakeLists.txt")
+    message(STATUS "Using local raylib from: ${RAYLIB_LOCAL_PATH}")
+    add_subdirectory("${RAYLIB_LOCAL_PATH}" "${CMAKE_BINARY_DIR}/raylib")
+else()
+    find_package(raylib 5 QUIET)
 
-    FetchContent_Declare(
-        raylib
-        GIT_REPOSITORY https://github.com/raysan5/raylib.git
-        GIT_TAG 5.5
-        GIT_SHALLOW TRUE
-    )
+    if(NOT raylib_FOUND)
+        message(STATUS "raylib not found locally. Fetching raylib from GitHub...")
+        set(FETCHCONTENT_QUIET OFF)
 
-    FetchContent_MakeAvailable(raylib)
+        FetchContent_Declare(
+            raylib
+            GIT_REPOSITORY https://github.com/raysan5/raylib.git
+            GIT_TAG 5.5
+            GIT_SHALLOW TRUE
+        )
+
+        FetchContent_MakeAvailable(raylib)
+    endif()
 endif()
 
 add_library(${PROJECT_NAME}_lib ${GAME_SOURCES})
